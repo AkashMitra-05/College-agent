@@ -1,0 +1,15 @@
+.git
+node_modules
+frontend/node_modules
+backend/__pycache__
+backend/venv
+backend/chroma_db
+backend/uploads
+backend/temp_audio
+*.pyc
+.env
+local.env
+docs_pdf
+*.png
+*.zip
+*.bat

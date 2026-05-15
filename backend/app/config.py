@@ -45,9 +45,9 @@ class Settings(BaseSettings):
     gemini_max_tokens: int = int(os.getenv("GEMINI_MAX_TOKENS", "500"))
     
     # Directories
-    chroma_persist_dir: str = os.getenv("CHROMA_PERSIST_DIR", "chroma_db")
-    upload_dir: str = os.getenv("UPLOAD_DIR", "uploads")
-    temp_audio_dir: str = os.getenv("TEMP_AUDIO_DIR", "temp_audio")
+    chroma_persist_dir: str = os.getenv("CHROMA_PERSIST_DIR", "/tmp/chroma_db" if os.getenv("VERCEL") else "chroma_db")
+    upload_dir: str = os.getenv("UPLOAD_DIR", "/tmp/uploads" if os.getenv("VERCEL") else "uploads")
+    temp_audio_dir: str = os.getenv("TEMP_AUDIO_DIR", "/tmp/temp_audio" if os.getenv("VERCEL") else "temp_audio")
     
     # CORS settings
     cors_origins: List[str] = ["*"]  # In production, specify exact origins
